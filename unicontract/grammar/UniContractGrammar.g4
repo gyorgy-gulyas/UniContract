@@ -44,11 +44,15 @@ interface
             : DOCUMENT_LINE* IDENTIFIER ':' type
             ;
 
+// A trailing '?' says the value MAY BE ABSENT, and that is a statement about the contract rather
+// than about any one language: `Find` either finds something or it does not, and every generated
+// language has to be told so in its own way. Without it a caller has to guess, and the languages
+// that could have warned them do not.
 type
-    : primitive_type
-    | reference_type
-    | list_type
-    | map_type
+    : primitive_type QUESTION?
+    | reference_type QUESTION?
+    | list_type QUESTION?
+    | map_type QUESTION?
     ;
     
     primitive_type

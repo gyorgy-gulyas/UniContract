@@ -161,6 +161,23 @@ namespace N {
         self.assertIn('Other = "Other"', c)
         self._assert_runs(results)
 
+    def test_a_value_that_may_be_absent_becomes_optional(self):
+        # UNI-19. The same statement the '?' makes in the contract, in the spelling a type checker
+        # here understands.
+        results = self._emit("""
+namespace N {
+    interface I {
+        async method Find(id: string) => string?
+        async method Get(id: string) => string
+        property note: string?
+        property name: string
+    }
+}""")
+        c = self._content(results, "N.py")
+        self.assertIn("Optional[str]", c)
+        self.assertIn("note", c)
+        self._assert_runs(results)
+
 
 if __name__ == "__main__":
     unittest.main()

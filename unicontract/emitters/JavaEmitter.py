@@ -210,17 +210,36 @@ class JavaEmitter:
         return buffer.getvalue()
 
     def typeText(self, type: type, boxed: bool = False) -> str:
+        """
+        Java has no type-level way to say a value may be absent, and no @Nullable in the JDK - an
+        annotation would need a dependency the generated code has no business requiring. So an
+        optional type becomes Optional<T>, which is JDK-native and, unlike an annotation, is
+        something the caller cannot ignore by accident.
+
+        The inner type is BOXED, because Optional<int> is not a thing and, more to the point, an
+        'int' cannot hold the absence the contract just declared.
+        """
+        if (type.is_optional == True and type.kind == type.Kind.Primitive):
+            return f"Optional<{self.typeTextPrimitive(type, boxed=True)}>"
+
         match type.kind:
             case type.Kind.Primitive:
-                return self.typeTextPrimitive(type, boxed)
+                text = self.typeTextPrimitive(type, boxed)
             case type.Kind.Reference:
-                return self.typeTextReference(type)
+                text = self.typeTextReference(type)
             case type.Kind.List:
-                return self.typeTextList(type)
+                text = self.typeTextList(type)
             case type.Kind.Map:
-                return self.typeTextMap(type)
+                text = self.typeTextMap(type)
             case type.Kind.Query:
-                return self.typeTextQuery(type)
+                text = self.typeTextQuery(type)
+            case _:
+                return None
+
+        if (type.is_optional == True):
+            text = f"Optional<{text}>"
+
+        return text
 
     def typeTextPrimitive(self, type: primitive_type, boxed: bool = False) -> str:
         # 'boxed' is used inside generics (List<Integer>, CompletableFuture<Boolean>, ...),
@@ -294,6 +313,7 @@ class java_configuration:
         self.defaultImports: List[str] = [
             "java.util.List",
             "java.util.Map",
+            "java.util.Optional",
             "java.util.concurrent.CompletableFuture",
             "java.math.BigDecimal",
             "java.time.LocalDate",

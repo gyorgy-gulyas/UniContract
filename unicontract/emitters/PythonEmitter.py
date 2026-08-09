@@ -209,17 +209,28 @@ class PythonEmitter:
         return ", ".join(safe_name(generic_type.type_name) for generic_type in generic.types)
 
     def typeText(self, type: type) -> str:
+        """
+        A contract that says the value may be absent becomes Optional[...]: the same statement the
+        '?' makes in the .contract, in the spelling a type checker here understands.
+        """
         match type.kind:
             case type.Kind.Primitive:
-                return self.typeTextPrimitive(type)
+                text = self.typeTextPrimitive(type)
             case type.Kind.Reference:
-                return self.typeTextReference(type)
+                text = self.typeTextReference(type)
             case type.Kind.List:
-                return self.typeTextList(type)
+                text = self.typeTextList(type)
             case type.Kind.Map:
-                return self.typeTextMap(type)
+                text = self.typeTextMap(type)
             case type.Kind.Query:
-                return self.typeTextQuery(type)
+                text = self.typeTextQuery(type)
+            case _:
+                return None
+
+        if (type.is_optional == True):
+            text = f"Optional[{text}]"
+
+        return text
 
     def typeTextPrimitive(self, type: primitive_type) -> str:
         match type.primtiveKind:

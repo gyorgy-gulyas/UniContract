@@ -287,6 +287,7 @@ namespace SomeNameSpace {
                             "type": {
                                 "$type": "reference_type",
                                 "kind": "Kind.Reference",
+                                "is_optional": false,
                                 "reference_name": "AddressType",
                                 "generic": {},
                                 "location": {
@@ -309,6 +310,7 @@ namespace SomeNameSpace {
                             "type": {
                                 "$type": "reference_type",
                                 "kind": "Kind.Reference",
+                                "is_optional": false,
                                 "reference_name": "Country",
                                 "generic": {},
                                 "location": {
@@ -331,6 +333,7 @@ namespace SomeNameSpace {
                             "type": {
                                 "$type": "primitive_type",
                                 "kind": "Kind.Primitive",
+                                "is_optional": false,
                                 "primtiveKind": "PrimtiveKind.String",
                                 "location": {
                                     "fileName": "internal string",
@@ -352,6 +355,7 @@ namespace SomeNameSpace {
                             "type": {
                                 "$type": "primitive_type",
                                 "kind": "Kind.Primitive",
+                                "is_optional": false,
                                 "primtiveKind": "PrimtiveKind.Integer",
                                 "location": {
                                     "fileName": "internal string",
@@ -430,6 +434,7 @@ namespace someNamespace {
                                     "type": {
                                         "$type": "primitive_type",
                                         "kind": "Kind.Primitive",
+                                        "is_optional": false,
                                         "primtiveKind": "PrimtiveKind.String",
                                         "location": {
                                             "fileName": "internal string",
@@ -448,6 +453,7 @@ namespace someNamespace {
                             "return_type": {
                                 "$type": "reference_type",
                                 "kind": "Kind.Reference",
+                                "is_optional": false,
                                 "reference_name": "Customer",
                                 "generic": {},
                                 "location": {
@@ -489,6 +495,7 @@ namespace someNamespace {
                                     "type": {
                                         "$type": "primitive_type",
                                         "kind": "Kind.Primitive",
+                                        "is_optional": false,
                                         "primtiveKind": "PrimtiveKind.String",
                                         "location": {
                                             "fileName": "internal string",
@@ -507,6 +514,7 @@ namespace someNamespace {
                             "return_type": {
                                 "$type": "reference_type",
                                 "kind": "Kind.Reference",
+                                "is_optional": false,
                                 "reference_name": "Customer",
                                 "generic": {},
                                 "location": {
@@ -625,6 +633,7 @@ namespace someNamespace {
                                     "type": {
                                         "$type": "primitive_type",
                                         "kind": "Kind.Primitive",
+                                        "is_optional": false,
                                         "primtiveKind": "PrimtiveKind.String",
                                         "location": {
                                             "fileName": "internal string",
@@ -643,6 +652,7 @@ namespace someNamespace {
                             "return_type": {
                                 "$type": "reference_type",
                                 "kind": "Kind.Reference",
+                                "is_optional": false,
                                 "reference_name": "Customer",
                                 "generic": {},
                                 "location": {
@@ -703,6 +713,7 @@ namespace someNamespace {
                                     "type": {
                                         "$type": "primitive_type",
                                         "kind": "Kind.Primitive",
+                                        "is_optional": false,
                                         "primtiveKind": "PrimtiveKind.String",
                                         "location": {
                                             "fileName": "internal string",
@@ -721,6 +732,7 @@ namespace someNamespace {
                             "return_type": {
                                 "$type": "reference_type",
                                 "kind": "Kind.Reference",
+                                "is_optional": false,
                                 "reference_name": "Customer",
                                 "generic": {},
                                 "location": {

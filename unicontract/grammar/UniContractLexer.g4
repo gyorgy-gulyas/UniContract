@@ -20,6 +20,9 @@ RBRACKET: ']';
 ARROW: '=>';
 LT: '<';
 GT: '>';
+// Marks a type as one that may be absent. A suffix rather than a keyword, because it belongs to
+// the TYPE and reads where the type is: `=> TDocument?`, not `optional method Find`.
+QUESTION: '?';
 
 // controls keywords
 IMPORT: 'import';

@@ -121,7 +121,8 @@ class JsonEmitter(ElementVisitor):
 
     def visitType(self, type: type, parentData: Any, memberName: str) -> Any:
         data = {
-            "kind": str(type.kind)
+            "kind": str(type.kind),
+            "is_optional": type.is_optional
         }
         parentData[memberName] = data
         return data
@@ -130,6 +131,7 @@ class JsonEmitter(ElementVisitor):
         data = {
             "$type": "primitive_type",
             "kind": str(primtiveType.kind),
+            "is_optional": primtiveType.is_optional,
             "primtiveKind": str(primtiveType.primtiveKind)
         }
         parentData[memberName] = data
@@ -139,6 +141,7 @@ class JsonEmitter(ElementVisitor):
         data = {
             "$type": "reference_type",
             "kind": str(reference_type.kind),
+            "is_optional": reference_type.is_optional,
             "reference_name": str(reference_type.reference_name.getText()),
             "generic": {}
         }
@@ -149,6 +152,7 @@ class JsonEmitter(ElementVisitor):
         data = {
             "$type": "list_type",
             "kind": str(list_type.kind),
+            "is_optional": list_type.is_optional,
             "item_type": {}
         }
         parentData[memberName] = data
@@ -158,6 +162,7 @@ class JsonEmitter(ElementVisitor):
         data = {
             "$type": "query_type",
             "kind": str(query_type.kind),
+            "is_optional": query_type.is_optional,
             "generic": {}
         }
         parentData[memberName] = data
@@ -167,6 +172,7 @@ class JsonEmitter(ElementVisitor):
         data = {
             "$type": "map_type",
             "kind": str(map_type.kind),
+            "is_optional": map_type.is_optional,
             "key_type": {},
             "value_type": {}
         }

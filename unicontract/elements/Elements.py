@@ -191,6 +191,9 @@ class type(base_element):
     def __init__(self, fileName, pos):
         super().__init__(fileName, pos)
         self.kind: type.Kind = None
+        # A trailing '?' on the type. Says the value may be absent - which every target language
+        # has to be told in its own way, and none of them can work out on its own.
+        self.is_optional: bool = False
 
     class Kind(Enum):
         Primitive = 1

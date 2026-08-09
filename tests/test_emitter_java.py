@@ -110,6 +110,26 @@ namespace N {
         self.assertIn("B,", c)
         self._assert_compiles(results)
 
+    def test_a_value_that_may_be_absent_is_boxed_and_annotated(self):
+        # UNI-19. Java has no type-level way to say it and no @Nullable in the JDK, so an optional
+        # type becomes Optional<T> - which the caller cannot ignore by accident. The inner type is
+        # BOXED, because an 'int' cannot hold the absence the contract just declared.
+        results = self._emit("""
+namespace N {
+    interface IStore {
+        async method Find(id: string) => string?
+        async method Get(id: string) => string
+        property age: integer?
+        property count: integer
+    }
+}""")
+        c = self._content(results, "IStore.java")
+        self.assertIn("CompletableFuture<Optional<String>> Find", c)
+        self.assertIn("CompletableFuture<String> Get", c)
+        self.assertIn("Optional<Integer> getAge()", c)
+        self.assertIn("int getCount()", c)
+        self._assert_compiles(results)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -228,7 +228,24 @@ class ElementBuilder(UniContractGrammarVisitor):
 
     # Visit a parse tree produced by UniContractGrammar#type.
     def visitType(self, ctx: UniContractGrammar.TypeContext):
-        return self.visitChildren(ctx)
+        # The specific alternative is visited by hand rather than through visitChildren: the '?' is
+        # a terminal child, and the default aggregation would let it overwrite the type that the
+        # alternative just built.
+        if (ctx.primitive_type() != None):
+            result = self.visit(ctx.primitive_type())
+        elif (ctx.reference_type() != None):
+            result = self.visit(ctx.reference_type())
+        elif (ctx.list_type() != None):
+            result = self.visit(ctx.list_type())
+        elif (ctx.map_type() != None):
+            result = self.visit(ctx.map_type())
+        else:
+            return None
+
+        if (result != None and ctx.QUESTION() != None):
+            result.is_optional = True
+
+        return result
 
     # Visit a parse tree produced by UniContractGrammar#primitive_type.
     def visitPrimitive_type(self, ctx: UniContractGrammar.Primitive_typeContext):

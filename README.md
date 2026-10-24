@@ -66,3 +66,9 @@ unicontract --input user-service.contract --emitter ./emmitters/java.py -emitter
 # This will generate the necessary code files for the UserService interface
 # in Java, Python, and C#.
 ```
+
+## Author
+
+Gulyás György Tamás — [ggyt.hu](https://ggyt.hu/)
+
+Background and design notes on UniContract (in Hungarian): [ggyt.hu/unicontract.html](https://ggyt.hu/unicontract.html)
